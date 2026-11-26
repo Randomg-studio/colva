@@ -1,0 +1,4 @@
+{
+  "nota": "Anota aquí cada modelo .glb que pongas en esta carpeta. Nombres: blancas-rey, blancas-reina, blancas-alfil, blancas-caballo, blancas-torre, blancas-peon, negras-rey, negras-reina, negras-alfil, negras-caballo, negras-torre, negras-peon. Ejemplo: \"blancas-alfil\": \"blancas-alfil.glb\"",
+  "piezas": {}
+}

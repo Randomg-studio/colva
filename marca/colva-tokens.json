@@ -1,0 +1,15 @@
+{
+  "status": "propuesta",
+  "colors": {
+    "obsidiana": "#11100F",
+    "carbon": "#1E1B18",
+    "oroReal": "#D6A64A",
+    "oroLuz": "#F5D77B",
+    "marfil": "#F6EBD3",
+    "azulNoble": "#245BA0"
+  },
+  "fonts": {
+    "display": "Cinzel, Georgia, serif",
+    "ui": "Inter, Lato, sans-serif"
+  }
+}

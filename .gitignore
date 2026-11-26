@@ -1,0 +1,7 @@
+.DS_Store
+Jugar COLVA.command
+prueba-velocidad.html
+capturas/
+*.md
+*.env
+.env*

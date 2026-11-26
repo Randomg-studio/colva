@@ -1,0 +1,154 @@
+/* COLVA · Ajedrez 3D · by FlexGo Group — colores y letras del manual de marca V1.0 */
+:root {
+  --colva-obsidiana: #11100F; --colva-carbon: #1E1B18; --colva-oroReal: #D6A64A; --colva-oroLuz: #F5D77B; --colva-marfil: #F6EBD3; --colva-azulNoble: #245BA0;
+  --colva-font-display: Cinzel, Georgia, serif; --colva-font-ui: Inter, Lato, system-ui, sans-serif;
+  --panel: rgba(22, 20, 18, 0.9); --borde: rgba(214, 166, 74, 0.45); --suave: #b8ab93; --rojo: #c8312b;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--colva-obsidiana); color: var(--colva-marfil); font-family: var(--colva-font-ui); }
+#lienzo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.oculto { display: none !important; }
+button { font-family: inherit; }
+svg { width: 22px; height: 22px; flex: none; }
+
+/* Capas */
+.capa { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 10; padding: 16px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(17,16,15,.25), rgba(17,16,15,.82) 75%); }
+.capa.transparente { background: rgba(10, 9, 8, 0.4); }
+#carga { background: var(--colva-obsidiana); }
+#inicio { background: radial-gradient(ellipse at 50% 45%, rgba(17,16,15,.1), rgba(17,16,15,.75) 70%); }
+.caja { width: min(470px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; background: linear-gradient(180deg, rgba(34,30,26,.96), rgba(20,18,16,.96));
+  border: 1px solid var(--borde); border-radius: 16px; padding: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.6), inset 0 1px 0 rgba(245,215,123,.15); }
+.caja.ancha { width: min(600px, 100%); }
+.caja.muy-ancha { width: min(900px, 100%); }
+.caja h2 { font-family: var(--colva-font-display); font-weight: 700; letter-spacing: .05em; margin: 0 0 14px; color: var(--colva-oroLuz); font-size: 22px; }
+.centro { text-align: center; display: flex; flex-direction: column; align-items: center; }
+
+/* Logo: nunca estirado ni recoloreado; mínimo 240 px de ancho */
+.logo { width: 300px; min-width: 240px; height: auto; display: block; }
+.logo.grande { width: min(560px, 82vw); min-width: 240px; filter: drop-shadow(0 0 40px rgba(214,166,74,.18)); }
+.lema { font-family: var(--colva-font-display); color: var(--colva-marfil); letter-spacing: .14em; font-size: 15px; margin: 18px 0 38px; opacity: .85; }
+.presiona { font-family: var(--colva-font-display); letter-spacing: .32em; color: var(--colva-oroLuz); animation: latido 1.6s ease-in-out infinite; font-size: 14px; }
+@keyframes latido { 50% { opacity: .3; } }
+.pie { position: absolute; bottom: calc(12px + env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; color: var(--suave); font-size: 12px; letter-spacing: .08em; opacity: .75; margin: 0; }
+.barra { width: min(300px, 80vw); height: 4px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 22px; }
+.barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #9c7424, var(--colva-oroLuz)); transition: width .3s; }
+.nota { color: var(--suave); font-size: 14px; line-height: 1.55; margin: 8px 0 14px; }
+
+/* Menú principal (según la propuesta de menú) */
+.capa.menu { background: linear-gradient(90deg, rgba(17,16,15,.7) 0%, rgba(17,16,15,0) 30%, rgba(17,16,15,0) 55%, rgba(17,16,15,.85) 80%); align-items: stretch; justify-content: space-between; flex-direction: row; padding: 28px 32px 44px; }
+.menu-marca { align-self: flex-start; }
+.sello { font-family: var(--colva-font-display); color: var(--colva-oroLuz); letter-spacing: .12em; font-size: 13px; text-align: center; width: 300px; margin: 6px 0 0; opacity: .85; }
+.menu-lista { width: min(380px, 100%); align-self: center; display: flex; flex-direction: column; gap: 8px; max-height: 100%; overflow-y: auto; padding: 2px; }
+.opcion { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 16px; border-radius: 10px; cursor: pointer; text-align: left; color: var(--colva-marfil);
+  background: linear-gradient(180deg, rgba(34,30,26,.92), rgba(17,16,15,.92)); border: 1px solid var(--borde); box-shadow: inset 0 1px 0 rgba(245,215,123,.12);
+  transition: transform .12s, border-color .2s, box-shadow .2s; position: relative; }
+.opcion svg { color: var(--colva-oroReal); width: 26px; height: 26px; }
+.opcion b { display: block; font-family: var(--colva-font-display); font-weight: 700; font-size: 15px; letter-spacing: .06em; color: var(--colva-oroLuz); text-transform: uppercase; }
+.opcion small { display: block; font-size: 12px; color: var(--suave); margin-top: 2px; }
+.opcion:hover:not(:disabled) { transform: translateX(-3px); border-color: var(--colva-oroLuz); box-shadow: 0 0 24px rgba(214,166,74,.25), inset 0 1px 0 rgba(245,215,123,.2); }
+.opcion.destacada { background: linear-gradient(180deg, #3a2d15, #1d160b); border-color: var(--colva-oroReal); }
+.opcion:disabled { cursor: default; opacity: .55; }
+.opcion em { margin-left: auto; font-style: normal; font-size: 11px; white-space: nowrap; padding: 3px 8px; border-radius: 20px; background: rgba(36,91,160,.35); color: #b9d4ff; border: 1px solid rgba(36,91,160,.7); }
+.fila { display: flex; gap: 8px; }
+
+/* Botones */
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; margin: 8px 0; border-radius: 10px; cursor: pointer;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(214,166,74,.3); color: var(--colva-marfil); font-size: 15px; font-weight: 600; transition: transform .12s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { background: rgba(214,166,74,.1); border-color: var(--colva-oroReal); transform: translateY(-1px); }
+.btn.principal { background: linear-gradient(180deg, #f5d77b, #d6a64a 55%, #a87b2a); color: var(--colva-obsidiana); border: none; font-family: var(--colva-font-display); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 6px 22px rgba(214,166,74,.3); }
+.btn.principal:hover { filter: brightness(1.08); }
+.btn.chico { font-size: 13px; padding: 10px; margin: 0; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* Opciones */
+label { display: block; margin: 14px 0 6px; color: var(--suave); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+label.check { text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--colva-marfil); display: flex; gap: 10px; align-items: center; cursor: pointer; }
+label.check input { width: 18px; height: 18px; accent-color: var(--colva-oroReal); }
+label output { float: right; color: var(--colva-oroLuz); }
+input[type=range] { width: 100%; accent-color: var(--colva-oroReal); margin-top: 8px; }
+.opciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.opciones:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+.opciones.cuatro { grid-template-columns: repeat(4, 1fr); }
+.opciones button { padding: 11px 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: var(--colva-marfil); cursor: pointer; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.opciones button small { display: block; font-weight: 400; font-size: 11px; color: var(--suave); }
+.opciones button.on { border-color: var(--colva-oroReal); background: rgba(214,166,74,.14); box-shadow: inset 0 0 0 1px var(--colva-oroReal); }
+#c-opciones button { font-size: 30px; }
+.ficha { width: 22px; height: 22px; border-radius: 50%; display: inline-block; border: 2px solid var(--colva-oroReal); margin-bottom: 4px; flex: none; }
+.ficha.blanca { background: radial-gradient(circle at 35% 30%, #fff, #e9dcc0); }
+.ficha.negra { background: radial-gradient(circle at 35% 30%, #4a443d, #0c0b0a); }
+
+/* Tableros y colección */
+.tableros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tableros button { padding: 0 0 12px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: var(--colva-marfil); cursor: pointer; text-align: center; }
+.tableros img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; margin-bottom: 10px; }
+.tableros b { display: block; font-family: var(--colva-font-display); color: var(--colva-oroLuz); letter-spacing: .06em; }
+.tableros small { color: var(--suave); font-size: 12px; }
+.tableros button.on { border-color: var(--colva-oroReal); box-shadow: 0 0 0 2px var(--colva-oroReal), 0 0 30px rgba(214,166,74,.25); }
+.galeria { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 14px 0 4px; }
+.galeria figure { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid rgba(214,166,74,.3); background: #0c0b0a; }
+.galeria img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+.galeria figcaption { font-family: var(--colva-font-display); font-size: 13px; text-align: center; padding: 6px 0; color: var(--colva-oroLuz); letter-spacing: .08em; }
+.ataques { padding-left: 18px; line-height: 1.8; }
+.ataques b { color: var(--colva-oroLuz); }
+.motivo { font-size: 17px; margin: 0 0 6px; }
+
+/* HUD */
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+#hud button, #hud .jugador { pointer-events: auto; }
+.hud-logo { position: absolute; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translateX(-50%); width: 34px; height: 34px; opacity: .9; }
+.jugador { position: absolute; left: 14px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; min-width: 240px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(214,166,74,.25); transition: border-color .3s, box-shadow .3s; }
+.jugador.arriba { top: calc(14px + env(safe-area-inset-top)); }
+.jugador.abajo { bottom: calc(14px + env(safe-area-inset-bottom)); }
+.jugador.turno { border-color: var(--colva-oroLuz); box-shadow: 0 0 24px rgba(214,166,74,.35); }
+.jugador .ficha { width: 30px; height: 30px; margin: 0; }
+.jugador.blancas .ficha { background: radial-gradient(circle at 35% 30%, #fff, #e9dcc0); }
+.jugador.negras .ficha { background: radial-gradient(circle at 35% 30%, #4a443d, #0c0b0a); }
+.jugador b { display: block; font-size: 14px; font-weight: 600; }
+.jugador .capturas { font-size: 15px; letter-spacing: 1px; color: var(--suave); min-height: 18px; display: block; }
+.jugador .reloj { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 20px; padding: 4px 10px; border-radius: 8px; background: rgba(0,0,0,.4); min-width: 74px; text-align: center; border: 1px solid rgba(214,166,74,.2); }
+.jugador .reloj:empty { display: none; }
+.jugador .reloj.poco { color: #ff6b5b; border-color: rgba(200,49,43,.6); }
+#aviso { position: absolute; top: 18%; left: 50%; transform: translateX(-50%); font-family: var(--colva-font-display); font-weight: 800; font-size: clamp(30px, 6vw, 58px); letter-spacing: .12em;
+  color: var(--colva-oroLuz); text-shadow: 0 0 28px rgba(214,166,74,.7), 0 2px 0 #000; animation: aparece .5s ease-out; white-space: nowrap; }
+@keyframes aparece { from { transform: translateX(-50%) scale(1.6); opacity: 0; } }
+#pensando { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); padding: 8px 16px; border-radius: 20px; background: var(--panel); border: 1px solid rgba(214,166,74,.25); color: var(--suave); font-size: 14px; }
+#saltar { position: absolute; right: 18px; bottom: 50%; padding: 12px 18px; border-radius: 30px; border: 1px solid var(--borde); background: var(--panel); color: var(--colva-oroLuz); font-weight: 700; font-size: 15px; cursor: pointer; }
+#lateral { position: absolute; right: 14px; top: calc(14px + env(safe-area-inset-top)); width: 220px; display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+#jugadas { max-height: 46vh; overflow-y: auto; background: var(--panel); border: 1px solid rgba(214,166,74,.25); border-radius: 12px; padding: 10px 12px; font-size: 14px; display: grid; grid-template-columns: 28px 1fr 1fr; gap: 3px 6px; font-variant-numeric: tabular-nums; }
+#jugadas:empty::before { content: 'Aquí se anotan las jugadas'; grid-column: 1 / -1; color: var(--suave); font-size: 13px; }
+#jugadas .n { color: var(--suave); }
+#jugadas .ultima { color: var(--colva-oroLuz); font-weight: 700; }
+.acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.acciones button { padding: 10px 6px; border-radius: 10px; border: 1px solid rgba(214,166,74,.25); background: var(--panel); color: var(--colva-marfil); font-size: 13px; cursor: pointer; }
+.acciones button:hover:not(:disabled) { border-color: var(--colva-oroReal); }
+.acciones button:disabled { opacity: .4; cursor: default; }
+#r-volver { position: fixed; z-index: 6; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 12px 22px; border-radius: 30px; border: none; background: linear-gradient(180deg, #f5d77b, #d6a64a); color: var(--colva-obsidiana); font-weight: 700; cursor: pointer; }
+#resultado { justify-content: flex-end; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+#resultado .caja { width: min(430px, 100%); }
+
+/* Celular */
+@media (max-width: 760px) {
+  .capa.menu { flex-direction: column; align-items: center; justify-content: flex-start; padding: 16px 14px 40px; background: linear-gradient(180deg, rgba(17,16,15,.55), rgba(17,16,15,.2) 25%, rgba(17,16,15,.85) 48%); }
+  .menu-marca { align-self: center; }
+  .menu-marca .logo { width: 240px; margin: 0 auto; }
+  .sello { width: 240px; }
+  .menu-lista { margin-top: auto; flex: 0 1 auto; }
+  .opcion { padding: 10px 12px; }
+  .opcion small { display: none; }
+  .jugador { left: 8px; right: 8px; min-width: 0; padding: 6px 10px; }
+  .jugador.arriba { top: calc(52px + env(safe-area-inset-top)); }
+  .jugador.abajo { bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .jugador .reloj { font-size: 17px; min-width: 64px; }
+  #lateral { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; }
+  #jugadas { display: none; }
+  .acciones { grid-template-columns: repeat(5, 1fr); }
+  .acciones button span { display: none; }
+  .acciones button { font-size: 18px; padding: 9px 0; }
+  #saltar { bottom: auto; top: 46%; right: 10px; }
+  #pensando { bottom: 130px; }
+  .opciones.cuatro { grid-template-columns: 1fr 1fr; }
+  .galeria { grid-template-columns: repeat(3, 1fr); }
+  .tableros { grid-template-columns: 1fr; }
+  .caja { padding: 18px; }
+}
