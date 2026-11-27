@@ -1,4 +1,4 @@
-// COLVA · Ajedrez 3D · by FlexGo Group — Versión 0.2
+// COLVA · Ajedrez 3D · by FlexGo Group — Versión 0.2.1
 // Reglas: chess.js 1.4.0 (licencia BSD-2). Gráficos: Three.js 0.160 (licencia MIT). IA: motor propio en ia.js.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -506,7 +506,14 @@ function moverCamara(color, ms = 900) {
 // ---------- Interfaz ----------
 const PANTALLAS = ['carga', 'inicio', 'menu', 'preparar', 'estilo', 'coleccion', 'como', 'ajustes', 'pausa', 'resultado', 'coronar', 'confirmar'];
 let volverDeAjustes = 'menu';
-function mostrar(id) { for (const p of PANTALLAS) $(p).classList.toggle('oculto', p !== id); }
+// Aviso de cookies: solo fuera de la partida y hasta que se pulse «Entendido».
+const MENUS = ['inicio', 'menu', 'preparar', 'estilo', 'coleccion', 'como', 'ajustes'];
+const avisoVisto = () => { try { return localStorage.getItem('flexgo-aviso-cookies') === 'v1'; } catch (e) { return true; } };
+function mostrar(id) {
+  for (const p of PANTALLAS) $(p).classList.toggle('oculto', p !== id);
+  $('aviso-cookies').classList.toggle('oculto', avisoVisto() || !MENUS.includes(id));
+}
+$('ac-ok').onclick = () => { try { localStorage.setItem('flexgo-aviso-cookies', 'v1'); } catch (e) {} $('aviso-cookies').classList.add('oculto'); };
 const SIMBOLO = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' };
 const VALOR = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const aEspanol = (san) => san.replace(/^[KQRBN]/, (l) => ({ K: 'R', Q: 'D', R: 'T', B: 'A', N: 'C' })[l]).replace(/=([QRBN])/, (_, l) => '=' + ({ Q: 'D', R: 'T', B: 'A', N: 'C' })[l]);
@@ -827,6 +834,7 @@ function actualizarRelojes() {
 async function arrancar() {
   const barra = (p, txt) => { $('carga-barra').style.width = p + '%'; if (txt) $('carga-txt').textContent = txt; };
   aplicarCalidad(); barra(20, 'Encendiendo el salón…');
+  try { await Promise.race([document.fonts.load('700 38px Cinzel'), new Promise((r) => setTimeout(r, 2500))]); } catch (e) {}
   crearEntorno(scene, animables); barra(45, 'Puliendo el mármol…');
   ponerTablero(AJ.tablero); barra(65, 'Preparando la Colección Real…');
   await cargarModelos((k) => barra(65 + k * 25));

@@ -13,10 +13,10 @@
 <link rel="icon" href="marca/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="marca/corona-64.png">
 <link rel="apple-touch-icon" href="marca/corona-256.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="preload" href="fuentes/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fuentes/fuentes.css?v=1">
+<link rel="stylesheet" href="estilo.css?v=4">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -55,7 +55,7 @@
     <p class="lema">Cada movimiento cuenta.</p>
     <p class="presiona">TOCA PARA EMPEZAR</p>
   </div>
-  <p class="pie">by FlexGo Group · Versión 0.2 · Hecho en Perú</p>
+  <p class="pie">by FlexGo Group · Versión 0.2.1 · Hecho en Perú · <a href="cookies.html">Cookies</a></p>
 </div>
 
 <!-- Menú principal -->
@@ -77,9 +77,10 @@
     <div class="fila">
       <button class="btn chico" id="m-como">¿Cómo se juega?</button>
       <button class="btn chico" id="m-ajustes">Ajustes</button>
+      <a class="btn chico" href="cookies.html">Cookies</a>
     </div>
   </nav>
-  <p class="pie">by FlexGo Group · Versión 0.2 · Hecho en Perú</p>
+  <p class="pie">by FlexGo Group · Versión 0.2.1 · Hecho en Perú · <a href="cookies.html">Cookies</a></p>
 </div>
 
 <!-- Preparar partida -->
@@ -183,6 +184,7 @@
     <label class="check"><input type="checkbox" id="a-ayudas"> Mostrar jugadas posibles</label>
     <label class="check"><input type="checkbox" id="a-girar"> Con amigos, girar la cámara en cada turno</label>
     <label>Volumen <output id="a-vol-v"></output><input type="range" id="a-vol" min="0" max="1" step="0.05"></label>
+    <p class="nota">Tus ajustes y tu partida se guardan solo en este navegador. <a href="cookies.html">Política de cookies</a></p>
     <button class="btn principal" id="a-cerrar">Listo</button>
   </div>
 </div>
@@ -254,6 +256,12 @@
 </div>
 <button id="r-volver" class="oculto">Ver resultado</button>
 
-<script type="module" src="juego.js?v=6"></script>
+<!-- Aviso de cookies (informativo: solo almacenamiento necesario y de preferencias) -->
+<div id="aviso-cookies" class="oculto" role="region" aria-label="Aviso de cookies">
+  <p>Usamos solo el almacenamiento necesario para que este juego funcione (tus ajustes y tu partida guardada). No usamos cookies de publicidad ni de analítica.</p>
+  <div><a href="cookies.html" class="btn chico">Más información</a><button class="btn chico principal" id="ac-ok">Entendido</button></div>
+</div>
+
+<script type="module" src="juego.js?v=7"></script>
 </body>
 </html>

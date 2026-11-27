@@ -152,3 +152,14 @@ input[type=range] { width: 100%; accent-color: var(--colva-oroReal); margin-top:
   .tableros { grid-template-columns: 1fr; }
   .caja { padding: 18px; }
 }
+
+/* Aviso de cookies y enlaces */
+.pie a, .nota a { color: var(--colva-oroLuz); }
+.pie { pointer-events: none; } .pie a { pointer-events: auto; }
+a.btn { text-decoration: none; }
+#aviso-cookies { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(44px + env(safe-area-inset-bottom)); width: min(720px, calc(100% - 24px));
+  display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgba(22,20,18,.96); border: 1px solid var(--borde); box-shadow: 0 10px 40px rgba(0,0,0,.5); font-size: 13px; line-height: 1.45; color: var(--colva-marfil); }
+#aviso-cookies p { margin: 0; flex: 1; }
+#aviso-cookies div { display: flex; gap: 8px; flex: none; }
+#aviso-cookies .btn { width: auto; padding: 9px 12px; }
+@media (max-width: 760px) { #aviso-cookies { flex-direction: column; align-items: stretch; bottom: calc(8px + env(safe-area-inset-bottom)); } #aviso-cookies div .btn { flex: 1; } }
